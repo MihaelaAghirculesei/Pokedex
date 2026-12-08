@@ -69,7 +69,7 @@
     "workbox-window": "^7.4.0"
   },
   "dependencies": {
-    "dompurify": "^3.4.18"
+    "dompurify": "^3.5.1"
   },
   "overrides": {
     "serialize-javascript": "^7.0.5",
