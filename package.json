@@ -44,7 +44,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.0.1",
     "@eslint/js": "^10.0.1",
-    "@lhci/cli": "^0.16.0",
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.65.2",
     "@release-it/conventional-changelog": "^12.0.2",
     "@size-limit/file": "^14.3.0",
@@ -75,7 +75,11 @@
     "serialize-javascript": "^7.0.5",
     "release-it": {
       "undici": "^7.29.1"
-    }
+    },
+    "workbox-build": {
+      "glob": "^14.0.7"
+    },
+    "minimatch@11": "^11.0.13"
   },
   "size-limit": [
     {
