@@ -55,7 +55,7 @@
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
-    "lint-staged": "^17.6.1",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.1",
     "release-it": "^21.1.2",
     "rollup-plugin-visualizer": "^7.3.0",
