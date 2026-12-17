@@ -1,10 +1,11 @@
 name: Health check
 
 # Weekly scan for what automation deliberately leaves to a human: major
-# Dependabot bumps, stuck PRs, a red main, a site that is down, vulnerable
-# production dependencies. Findings land in a single issue titled
-# "❗ Action required …" (GitHub mails it, the title becomes the subject);
-# the issue closes itself once everything passes. No findings, no mail.
+# Dependabot bumps, stuck PRs, a red main, a broken auto-merge, a site that is
+# down, vulnerable production dependencies. Findings land in a single issue
+# titled "❗ Action required …" (GitHub mails it, the title becomes the
+# subject); the issue closes itself once everything passes. No findings, no
+# mail.
 #
 # Dependabot alerts are not read here: GITHUB_TOKEN cannot access that API.
 # npm audit covers the same advisories for production dependencies, and

@@ -50,6 +50,19 @@ for workflow in ci.yml deploy.yml; do
   fi
 done
 
+# ── Dependabot auto-merge ────────────────────────────────────────────────────
+# Its runs belong to PR branches, not main, so the check above never sees them.
+# A broken auto-merge leaves every Dependabot PR waiting, and GitHub can break
+# it from outside (e.g. new defaults for the trigger) without any change here.
+if lines=$(gh api "repos/$GH_REPO/actions/workflows/dependabot-auto-merge.yml/runs?status=completed&per_page=20" --jq '
+  [.workflow_runs[] | select(.conclusion != "cancelled" and .conclusion != "skipped")][0]
+  | select(. != null and .conclusion != "success")
+  | "Latest Dependabot auto-merge run ended with **\(.conclusion)**: [run #\(.run_number)](\(.html_url)) — Dependabot PRs are not merged automatically until it is fixed."'); then
+  findings <<<"$lines"
+else
+  finding "Could not read the Dependabot auto-merge runs (see the run log)."
+fi
+
 # ── Production site ──────────────────────────────────────────────────────────
 status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 --retry 3 --retry-all-errors "$SITE_URL" 2>/dev/null)
 if [[ $status != 200 ]]; then
